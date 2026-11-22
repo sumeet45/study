@@ -280,7 +280,25 @@ Example -
 example - 
     DROP TABLE persons
 
+
+
 23) DML commands (data manipulation commands) - (1:43:36)
+* Insert commands will append data to the end of the table.
+* two methods to insert data -
+    1) insert command with values
+    syntax -
+        INSERT INTO table_name (column1, column2, column3, ....)
+        values (value1, value2, value3, ...)
+
+* In Insert statement, specifying those columns it is totally optional. If you didn't specify the columns of the table, then sql going to expect you to insert values into each column because sometimes ofcourse we don't want to insert value for each column. You can skip few column, but if you want to insert a value for each column either you go and specify them as a list or you can skip it.
+
+chatgpt rephrase -
+SQL INSERT Statement – Specifying Columns
+
+Specifying column names in an SQL INSERT statement is optional.
+- If you specify column names, you can insert values only into the columns you need. You can skip columns that don't require a value (if they allow NULL or have a default value).
+- If you don't specify column names, SQL expects you to provide values for every column in the table, in the correct order.
+Remember: It is generally recommended to specify column names explicitly to avoid mistakes.
 
 
 
