@@ -1,0 +1,56 @@
+A) Hash Table
+* Hashing - It is a technique which is used in data structure to store and retrieve data effectively.
+* basic operations - insert, search and delete
+* In hash table, we need O(1) (on and average) to search, delete and insert
+* unorder set and map use "hashing" data structure
+* Hash Table looks liks "kind of stack" without data
+
+* lets understand how its working -
+    * first we check how many blocks are there to store value. lets keep it 10.
+    * and we have to store following - [13, 25, 72, 89, 45]
+    * lets create hash function -
+    13 % 10 = 3 // 3 is reminder, let use 3rd block to store 13
+    * so using same function, we can insert, search and delete within constant time.
+    * hash can be any function, we can write as we want.
+
+* what if 47 and 57 need to store?
+    * if we know data location, we can extract data within o(1)
+    * in this situation, "hash collision" will happen.
+
+* How to resolve Hash Collision?
+    * Separate chaining
+    * Linera Probing
+    * Quadratic Probing
+    * Double Hashing
+
+* Separate Chaining -
+    * Here we use linked list within HashTable.
+    * When we will store "23" in 3rd block, we will store location address in 3rd block. And that location will have data.
+    * And if "43" comes to save, we will store new location address in 3rd block. And that location will contain will contain value "43" and location address of "23". Or we can do vice versa also.
+        [1011] => [43, 10111] => [23]  (in it, insert will happen within o(1))
+        [10111] => [23, 1011] => [43]  ( here,search will be o(n))
+   
+
+* Load Factor -
+    * total no of elements / size of table
+
+* Linera Probing -
+    * In linear probing, we will use index (i) to search, insert and delete
+    * H(k) = k%10  (Normal Hash Func,H - Hash Func, K-number, % - for reminder)
+    * H(K) = (k+i) % 10 (Linear Probing Hash Fuction)
+    * in above func, i will get increase, if we didnt find space to store variable each time, and will calculate again.
+    * suppose, we store value "22" in 2nd place. now we receive 32, 42, 52 in order. But due to same reminder, we can't store it in 2nd place, we will increase index by 1 in "linear Probing hash function". so we will get different block.
+    for 32, we found 3rd place.
+    for 42, we came to know 2nd and 3rd place already gone. now we can use 4th one.
+    same for 52, (like 42), we got 5th position.
+    * Proble faced in linear - "Primary Clustering". In it, data got stored all near, and as numbers increased of same reminder, storing or searching operatoin for place will get increased.
+
+* Quadratic Probing -
+    * H(K) = (K + i²)
+    * still facing kind of problem like linear prboing. Called "Secondary clustering". In both, operation will get increased when same kind of numbers will appear to store.
+
+* Double Hashing -
+    * H(K) = (H1(k) + i * H2(K)) % 10
+    * It actually solves problem of "Primary and Secondary" clustering
+    * we can decide what our hash function.
+    * it require more computational time bcz we have to run two diff functions for each time.
