@@ -26,7 +26,7 @@ A) Hash Table
 * Separate Chaining -
     * Here we use linked list within HashTable.
     * When we will store "23" in 3rd block, we will store location address in 3rd block. And that location will have data.
-    * And if "43" comes to save, we will store new location address in 3rd block. And that location will contain will contain value "43" and location address of "23". Or we can do vice versa also.
+    * And if "43" comes to save, we will store new location address in 3rd block. And that address will contain will contain value "43" and location address of "23". Or we can do vice versa also.
         [1011] => [43, 10111] => [23]  (in it, insert will happen within o(1))
         [10111] => [23, 1011] => [43]  ( here,search will be o(n))
    
@@ -54,3 +54,25 @@ A) Hash Table
     * It actually solves problem of "Primary and Secondary" clustering
     * we can decide what our hash function.
     * it require more computational time bcz we have to run two diff functions for each time.
+
+* How Separate Chaining used in Unordered map -
+    * when we store values into locations and it crosses load factor value, then it double the size of table and reinsert the data again in the table.
+
+* Why Hashing Function is important -
+    * Hash function will have 2 imp things - Hash Code and compressor function
+    * Hash Code -
+        32 => 32
+        "Rohit" => 90+89+33+23+33
+    * Compressor fn -
+        num % 10
+
+* Getting in details of Hash Coding, use in cryptography -
+    * to send msg to other, we need to encrypt and decrypt.
+    * we need to use receiver public key to encrypt msg.
+
+* Digital Signature -
+    * To send data privately, we need to use public key of receiver (for First encryption) and public key of sender for Digital identity - need to check again
+    * we use hash code, to send along with msg. so once received by receiver, they can compare with msg hash Code.
+        eg. [hi, 2323232389490] send to other => they convert "Hi" to SHA 256 and generate number and then compare received number with generated number.
+    * All companies store password in hash formart in DB, they didn't store actual password. we cannot convert back to actual string.
+        ex. "Hello" => "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969"
