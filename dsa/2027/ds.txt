@@ -76,3 +76,156 @@ A) Hash Table
         eg. [hi, 2323232389490] send to other => they convert "Hi" to SHA 256 and generate number and then compare received number with generated number.
     * All companies store password in hash formart in DB, they didn't store actual password. we cannot convert back to actual string.
         ex. "Hello" => "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969"
+
+
+----------‐---------------------------‐-----------------
+
+DSA Abdul bari course -
+
+2) Introduction -
+* Topics - Arrays, Matrices, Linked list, stack, Queues, Trees, Graph, Hashing, Recursion, Sortings
+* Data Strcuture -
+    1) A programm is set of instructions which performs operations on data. So without data, instructions cannot be performed. So data is important part of programm.
+    2) So when a programm is dealing with the data, how it will organize the data in the main memory, that's what is data Strcuture.
+    2) The way you organize the data in the main memory during execution time of programm that is Data Strcuture.
+* Depend upon requirement, we need to choose different DS
+* Physical Data Structure - Arrays, Matrices, Linked list,
+    1) They define how the data is arrange in the memory.
+* Logical Data Structure - stack, Queues, Trees, Graph, Hashing, Recursion, Sortings
+    1) They define how the data can be utilized.
+* 3 levels -
+    1) what these DS are and how they work
+    2) we know how it works, and we are able to do analysis (understand in depth )
+    3) knows in depth and also know how we code them. we can create our own DS
+* c is language which don't have own DS in it. hence we will use it.
+* sorting and analysis are covered in depth.
+* recursion is most important. Most of operation defined in DS are basically defining recursion and they are also implemented without recursion using loops. Recursion uses stack, hence it becomes inefficient.
+* to lean Algorithm, search on youtube "adbul bari algorithm"
+
+
+3) Array Basics -
+* In this section, we will discuss about "Arrays, Structure, Pointers, Referrence, Parameter Passing, Classes, Constructor, templates"
+* Arrays - are defined as a collection of similar data elements.
+int A[5]; // will get 5 locations with array name is "A"
+A[0] = 28; // store value on "0" index
+* showing way to declare and initialize an array in main function -
+int main(){
+  int A[5]
+}
+* program run inside main memory. main memory is divided into three sections - code, stack and heap
+* code will be in "code section". variable which declared in code, it will store in stack. That variable is accessible from main function.
+* ex.
+int B[5] = {2,4,55,6,56} //array stored in stack
+int B[5] //declaration
+{2,4,55,6,56} //initialization
+
+
+4) Practice: Array Basics -
+* memory taken by variable - depend on size of integer => mostly 4, earlier it was 2.
+* real integer take 4 bytes in actual.
+* if we didn't provide number while declaration, it will take size of array based on number of elements available inside array.
+    int A[] = {2,3,5,5}     // size of A is 4
+* if we give size of Array and add few elements only in it. then for remaining places, element will consider 0 as value.
+    int A[4] = {2,3}    // for A[2] & A[3] becomes 0
+* shows forEach loop with c++
+* showing example to take input from user.
+    int A[n];       // this is called "variable size array"
+
+
+5) Structures -
+* Structure can be defined as a collection of data members under one name, and those data members may be of similar type, maybe of disimilar types.
+* Structure is used for defining user data types apart from the primitive data types.
+* we can think Structure as "Interface" from typescript.
+* Rectangle is created using length and breadth, so it will require set of values, hence we need to use "Structure" for Rectangle.
+    struct Rect {
+        int length;     // 4 bytes
+        int breadth;    // 4 bytes
+    }
+* if we create variable using above struct Rect, it will take 8 bytes of memory.
+* declaration and initialization of variable using struct -
+    struct Rect r = { 10, 5 }           // r will create in "main" of stack
+* to access or update members of Structure
+    r.length = 12;
+    r.breadth = 22;
+* ex. struct Student {
+    int roll;
+    char name[25];
+    char dept[23];
+}
+    struct Student first[52] = {{1,'a','a'}};   // array of structures
+    printf("%d", first[0].roll);
+
+6) Practice: Structure -
+* we can define variable outside main funciton. like below -
+    struct Rectangle {
+        int length;
+        int breadth;
+    } r2, r3, r4;       // global variable
+    struct Rectangle r1;
+    int main(){}
+* suppose, you have char with Rectagle.
+     struct Rectangle {
+        int length;     //4 bytes
+        int breadth;    //4 bytes
+        char x;         //4 bytes
+    }
+    machine will take 4 byte for char, instead of 1 byte, bcz other length and breadth are taking 4. hence it will be easy for machine to consider 4 byte for char. but machine will use only 1 byte out of it. this adjustment is called "padding"
+* access structure values -
+    r1.breadth = 10;
+    std::cout<< r1.breadth<<std::endl;
+
+7) Pointers -
+* Pointers -  is an address variable that is meant for storing address of data, not the data itself. Pointers are address variable. they are used for indirectly accessing the data.
+* why we need pointers? -
+    1) to access resources from heap memory
+    2) to access file from hard disk
+    It means things which is external, these are accessible through pointers.
+    3) uses for Parameter passing
+* ex.
+    int a = 10;
+    int *p;         // pointer (address variable)
+    p=&a;
+    printf("%d\n", a);      //a
+    printf("%d\n", *p);      //*p - called dereferencing
+* to get memory in heap, we need to use malloc() in c language.
+    p = (int *)malloc(5* sizeof(int))   // c language
+    p = new int[5];     // c++ language
+
+
+8) Practice: Pointers -
+* while dereferencing and declaration, we use like following - *p
+* ex.   int a = 10;
+        int *p;        
+        p = &a;                 // don't use star while initialization and "&" used for getting address of A
+        printf("%d \n", *p);        //10
+        printf("%d %d\n", p, &a);       //-2060261020 -2060261020 => showing address
+* while assigning array to pointer -
+        int A[5] = {2,3,4,5,6};
+        int *p = A;         //bcz, A itself is address, so no need to use "&"
+        int *p1 = &A[0];
+        for(int i=0; i < 5;i++){
+            printf("%d %d\n", p[i], A[i]);
+        }
+* within heap,
+    int *p = new int[5];  // created in heap
+    p[0]=10;
+    p[1]=10;
+    p[2]=10;
+    p[3]=10;
+    p[4]=10;
+    for(int i=0; i < 5;i++){
+        printf("%d\n", p[i]);
+    }
+    delete [] p;   //release memory when done with work
+* whatever the data type of pointer is, pointer takes same amount of memory. now it is taking 8 bytes.
+    int *p1;
+    char *c1;
+    float *f1;
+    double *d1;
+    struct Rectangle *r1;
+
+    printf("%d\n", sizeof(p1));     //8
+    printf("%d\n", sizeof(c1));     //8
+    printf("%d\n", sizeof(f1));     //8
+    printf("%d\n", sizeof(d1));     //8
+    printf("%d\n", sizeof(r1));     //8
